@@ -408,38 +408,49 @@
       </div>
     </section>
 
-    <dialog class="payment-dialog" id="supportPaymentDialog" aria-label="Payment options">
+    <dialog class="payment-dialog" id="supportPaymentDialog" aria-labelledby="supportPaymentTitle">
       <div class="payment-dialog-top">
+        <h2 id="supportPaymentTitle">Choose how to support</h2>
         <button class="dialog-close" id="closeSupportPayments" type="button" aria-label="Close payment options">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </div>
 
       <div class="payment-options" aria-label="Payment methods">
-        <button class="payment-option payment-airtel" type="button" disabled aria-label="Airtel Money, unavailable">
+        <button class="payment-option payment-airtel" type="button" data-payment-method="airtel" aria-pressed="false" aria-label="Airtel Money">
           <img src="imgs/payment-methods/airtel-money-transparent.png" width="64" height="64" alt="">
+          <span>Airtel Money</span>
         </button>
 
-        <button class="payment-option payment-mtn" type="button" disabled aria-label="MTN MoMo, unavailable">
+        <button class="payment-option payment-mtn" type="button" data-payment-method="mtn" aria-pressed="false" aria-label="MTN MoMo">
           <img src="imgs/payment-methods/mtn-momo-transparent.png" width="64" height="64" alt="">
+          <span>MTN MoMo</span>
         </button>
 
-        <button class="payment-option payment-zamtel" type="button" disabled aria-label="Zamtel Kwacha, unavailable">
+        <button class="payment-option payment-zamtel" type="button" data-payment-method="zamtel" aria-pressed="false" aria-label="Zamtel Kwacha">
           <img src="imgs/payment-methods/zamtel-kwacha-transparent.png" width="64" height="64" alt="">
+          <span>Zamtel Kwacha</span>
         </button>
 
-        <button class="payment-option payment-visa" type="button" disabled aria-label="Visa, unavailable">
-          <i class="fa-brands fa-cc-visa" aria-hidden="true"></i>
-        </button>
-
-        <button class="payment-option payment-paypal" type="button" disabled aria-label="PayPal, unavailable">
-          <i class="fa-brands fa-cc-paypal" aria-hidden="true"></i>
-        </button>
-
-        <button class="payment-option payment-mastercard" type="button" disabled aria-label="Mastercard, unavailable">
-          <span class="mastercard-mark" aria-hidden="true"><i></i><i></i></span>
+        <button class="payment-option payment-bank" type="button" data-payment-method="bank" aria-pressed="false" aria-label="Bank transfer">
+          <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+          <span>Bank Transfer</span>
         </button>
       </div>
+
+      <section class="payment-instructions" id="paymentInstructions" aria-live="polite" hidden>
+        <h3 id="paymentMethodTitle"></h3>
+        <p id="paymentMethodDescription"></p>
+        <div class="payment-detail-row">
+          <span id="paymentDestinationLabel"></span>
+          <code id="paymentDestinationValue"></code>
+        </div>
+        <div class="payment-bank-details" id="paymentBankDetails" hidden>
+          <div class="payment-detail-row"><span>Bank</span><code>Bank details will be added</code></div>
+          <div class="payment-detail-row"><span>Account name</span><code>Account name will be added</code></div>
+        </div>
+        <p class="payment-placeholder-note">Receiving details are placeholders for now. Confirm the recipient details before sending a transfer.</p>
+      </section>
     </dialog>
 
     <dialog class="project-dialog" id="projectInquiryDialog" aria-labelledby="projectDialogTitle">
