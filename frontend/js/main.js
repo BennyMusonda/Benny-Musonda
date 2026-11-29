@@ -199,6 +199,64 @@ if (projectInquiryDialog && openProjectInquiry && closeProjectInquiry) {
 const supportPaymentDialog = document.getElementById('supportPaymentDialog');
 const openSupportPayments = document.getElementById('openSupportPayments');
 const closeSupportPayments = document.getElementById('closeSupportPayments');
+const paymentMethodButtons = document.querySelectorAll('[data-payment-method]');
+const paymentInstructions = document.getElementById('paymentInstructions');
+const paymentMethodTitle = document.getElementById('paymentMethodTitle');
+const paymentMethodDescription = document.getElementById('paymentMethodDescription');
+const paymentDestinationLabel = document.getElementById('paymentDestinationLabel');
+const paymentDestinationValue = document.getElementById('paymentDestinationValue');
+const paymentBankDetails = document.getElementById('paymentBankDetails');
+
+const paymentMethodDetails = {
+  airtel: {
+    title: 'Airtel Money transfer',
+    description: 'In Airtel Money, choose Send Money and enter the receiving number below in the recipient number field.',
+    label: 'Recipient mobile number',
+    value: 'Airtel number will be added',
+    bank: false
+  },
+  mtn: {
+    title: 'MTN MoMo transfer',
+    description: 'In the MTN MoMo app, choose Send Money and enter the receiving number below in the recipient number field.',
+    label: 'Recipient mobile number',
+    value: 'MTN number will be added',
+    bank: false
+  },
+  zamtel: {
+    title: 'Zamtel Kwacha transfer',
+    description: 'In Zamtel Kwacha, choose Send Money and enter the receiving number below in the recipient number field.',
+    label: 'Recipient mobile number',
+    value: 'Zamtel number will be added',
+    bank: false
+  },
+  bank: {
+    title: 'Bank transfer',
+    description: 'In your bank app or at your branch, choose Bank Transfer and enter the account number below in the recipient account number field.',
+    label: 'Recipient account number',
+    value: 'Bank account number will be added',
+    bank: true
+  }
+};
+
+paymentMethodButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const details = paymentMethodDetails[button.dataset.paymentMethod];
+    if (!details || !paymentInstructions) return;
+
+    paymentMethodButtons.forEach(methodButton => {
+      const isSelected = methodButton === button;
+      methodButton.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    paymentMethodTitle.textContent = details.title;
+    paymentMethodDescription.textContent = details.description;
+    paymentDestinationLabel.textContent = details.label;
+    paymentDestinationValue.textContent = details.value;
+    paymentBankDetails.hidden = !details.bank;
+    paymentInstructions.hidden = false;
+  });
+});
+
 if (supportPaymentDialog && openSupportPayments && closeSupportPayments) {
   openSupportPayments.addEventListener(
     'click',
