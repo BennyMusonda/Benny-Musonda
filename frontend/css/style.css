@@ -2400,24 +2400,32 @@ body {
 .work-card-action:focus-visible { background: #3d7d34; color: #fff; transform: translateY(-2px); }
 .support-action { background: #edf2ed; color: #355b34; }
 .support-action:hover { background: #e4ebe4; color: #244b24; }
-.payment-dialog { width: min(480px, calc(100% - 28px)); padding: 22px; border: 1px solid #dce6df; border-radius: 7px; color: var(--ink); background: #fbfcfb; box-shadow: 0 28px 90px rgba(10,25,15,.28); }
+.payment-dialog { width: min(500px, calc(100% - 28px)); padding: 22px; border: 1px solid #dce6df; border-radius: 7px; color: var(--ink); background: #fbfcfb; box-shadow: 0 28px 90px rgba(10,25,15,.28); }
 .payment-dialog[open] { animation: dialog-arrive .2s ease-out; }
 .payment-dialog::backdrop { background: rgba(12,24,18,.58); backdrop-filter: blur(3px); }
-.payment-dialog-top { display: flex; align-items: center; justify-content: flex-end; margin-bottom: 14px; }
-.payment-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.payment-option { min-width: 0; min-height: 78px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 5px; cursor: not-allowed; transition: transform .2s ease, box-shadow .2s ease; }
-.payment-option:disabled { opacity: 1; }
-.payment-option img { display: block; width: 58px; height: 58px; object-fit: contain; }
+.payment-dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.payment-dialog-top h2 { margin: 0; color: var(--ink); font-size: clamp(21px, 4vw, 27px); letter-spacing: -.7px; }
+.payment-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.payment-option { min-width: 0; min-height: 106px; padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid rgba(20,36,51,.12); border-radius: 5px; color: var(--ink); font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, outline-color .2s ease; }
+.payment-option:hover,
+.payment-option[aria-pressed="true"] { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20,36,51,.13); }
+.payment-option[aria-pressed="true"] { outline: 3px solid var(--green); outline-offset: 2px; }
+.payment-option img { display: block; width: 52px; height: 52px; object-fit: contain; }
 .payment-airtel { background: #e60012; }
 .payment-mtn { background: #ffcc00; }
 .payment-zamtel { background: #1da84b; }
-.payment-visa { color: #fff; background: #1a1f71; font-size: 38px; }
-.payment-paypal { color: #fff; background: #003087; font-size: 34px; }
-.payment-mastercard { background: #161616; }
-.mastercard-mark { display: flex; align-items: center; }
-.mastercard-mark i { width: 25px; height: 25px; display: block; border-radius: 50%; background: #eb001b; }
-.mastercard-mark i + i { margin-left: -9px; background: #f79e1b; }
+.payment-bank { color: #fff; background: #263b4d; }
+.payment-bank i { font-size: 30px; }
 .payment-option:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.payment-instructions { margin-top: 20px; padding: 17px; border: 1px solid #dce6df; border-radius: 5px; background: #fff; }
+.payment-instructions[hidden] { display: none; }
+.payment-instructions h3 { margin: 0 0 8px; color: var(--ink); font-size: 17px; }
+.payment-instructions > p:not(.payment-placeholder-note) { margin: 0 0 14px; color: #617181; font-size: 12px; line-height: 1.65; }
+.payment-detail-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #e6ece8; }
+.payment-detail-row span { color: #56636d; font-size: 11px; font-weight: 650; }
+.payment-detail-row code { color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 700; text-align: right; }
+.payment-bank-details[hidden] { display: none; }
+.payment-placeholder-note { margin: 10px 0 0; color: #8b611c; font-size: 10px; line-height: 1.5; }
 .project-dialog { width: min(680px, calc(100% - 28px)); max-width: 680px; max-height: min(92vh, 900px); padding: clamp(22px, 4vw, 42px); overflow-y: auto; border: 1px solid #dce6df; border-radius: 7px; color: var(--ink); background: #fbfcfb; box-shadow: 0 28px 90px rgba(10,25,15,.28); }
 .project-dialog[open] { animation: dialog-arrive .2s ease-out; }
 .project-dialog::backdrop { background: rgba(12,24,18,.58); backdrop-filter: blur(3px); }
