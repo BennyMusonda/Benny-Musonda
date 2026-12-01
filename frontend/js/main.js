@@ -195,67 +195,122 @@ if (projectInquiryDialog && openProjectInquiry && closeProjectInquiry) {
   });
 }
 
-// Payment options are displayed now; payment actions remain disabled until Lenco is configured.
+// Lipila mobile money collection and status lookup.
 const supportPaymentDialog = document.getElementById('supportPaymentDialog');
 const openSupportPayments = document.getElementById('openSupportPayments');
 const closeSupportPayments = document.getElementById('closeSupportPayments');
-const paymentMethodButtons = document.querySelectorAll('[data-payment-method]');
-const paymentInstructions = document.getElementById('paymentInstructions');
-const paymentMethodTitle = document.getElementById('paymentMethodTitle');
-const paymentMethodDescription = document.getElementById('paymentMethodDescription');
-const paymentDestinationLabel = document.getElementById('paymentDestinationLabel');
-const paymentDestinationValue = document.getElementById('paymentDestinationValue');
-const paymentBankDetails = document.getElementById('paymentBankDetails');
+const supportPaymentForm = document.getElementById('supportPaymentForm');
+const supportPaymentStatus = document.getElementById('supportPaymentStatus');
+const supportPaymentSubmit = document.getElementById('supportPaymentSubmit');
+const checkSupportPaymentStatus = document.getElementById('checkSupportPaymentStatus');
+const paymentApiBase = document.querySelector('meta[name="api-base-url"]')?.content || window.location.origin;
+let activePaymentReference = sessionStorage.getItem('pendingLipilaPayment') || '';
 
-const paymentMethodDetails = {
-  airtel: {
-    title: 'Airtel Money transfer',
-    description: 'In Airtel Money, choose Send Money and enter the receiving number below in the recipient number field.',
-    label: 'Recipient mobile number',
-    value: 'Airtel number will be added',
-    bank: false
-  },
-  mtn: {
-    title: 'MTN MoMo transfer',
-    description: 'In the MTN MoMo app, choose Send Money and enter the receiving number below in the recipient number field.',
-    label: 'Recipient mobile number',
-    value: 'MTN number will be added',
-    bank: false
-  },
-  zamtel: {
-    title: 'Zamtel Kwacha transfer',
-    description: 'In Zamtel Kwacha, choose Send Money and enter the receiving number below in the recipient number field.',
-    label: 'Recipient mobile number',
-    value: 'Zamtel number will be added',
-    bank: false
-  },
-  bank: {
-    title: 'Bank transfer',
-    description: 'In your bank app or at your branch, choose Bank Transfer and enter the account number below in the recipient account number field.',
-    label: 'Recipient account number',
-    value: 'Bank account number will be added',
-    bank: true
+function showSupportPaymentStatus(message, kind) {
+  const icon = supportPaymentStatus?.querySelector('i');
+  const text = supportPaymentStatus?.querySelector('span');
+  if (!supportPaymentStatus || !icon || !text) return;
+  supportPaymentStatus.className = `form-status is-${kind}`;
+  icon.className = `fa-solid ${kind === 'success' ? 'fa-circle-check' : kind === 'error' ? 'fa-circle-xmark' : 'fa-circle-info'}`;
+  text.textContent = message;
+  supportPaymentStatus.hidden = false;
+}
+
+async function checkCurrentSupportPayment() {
+  if (!activePaymentReference || !checkSupportPaymentStatus) return;
+  checkSupportPaymentStatus.disabled = true;
+  checkSupportPaymentStatus.textContent = 'Checking…';
+  try {
+    const response = await fetch(
+      `${paymentApiBase}/api/payments/mobile-money/${encodeURIComponent(activePaymentReference)}/status`,
+      { headers: { Accept: 'application/json' } }
+    );
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Payment status is unavailable.');
+
+    const status = String(data.status || 'Pending').toLowerCase();
+    if (status === 'successful' || status === 'success' || status === 'completed') {
+      showSupportPaymentStatus('Payment received. Thank you for supporting my work.', 'success');
+      checkSupportPaymentStatus.hidden = true;
+      supportPaymentSubmit.disabled = false;
+      activePaymentReference = '';
+      sessionStorage.removeItem('pendingLipilaPayment');
+    } else if (status === 'failed' || status === 'cancelled') {
+      showSupportPaymentStatus(data.message || 'The payment was not completed. You can try again.', 'error');
+      checkSupportPaymentStatus.hidden = true;
+      supportPaymentSubmit.disabled = false;
+      activePaymentReference = '';
+      sessionStorage.removeItem('pendingLipilaPayment');
+    } else {
+      showSupportPaymentStatus('Still waiting for approval on your phone. Approve the prompt, then check again.', 'info');
+    }
+  } catch (error) {
+    showSupportPaymentStatus(error.message || 'Could not check payment status. Try again shortly.', 'error');
+  } finally {
+    checkSupportPaymentStatus.disabled = false;
+    checkSupportPaymentStatus.textContent = 'Check payment status';
   }
-};
+}
 
-paymentMethodButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    const details = paymentMethodDetails[button.dataset.paymentMethod];
-    if (!details || !paymentInstructions) return;
+if (supportPaymentForm && supportPaymentStatus && supportPaymentSubmit) {
+  if (activePaymentReference) {
+    supportPaymentSubmit.disabled = true;
+    checkSupportPaymentStatus.hidden = false;
+    showSupportPaymentStatus('A payment request is awaiting confirmation. Check its status before starting another payment.', 'info');
+  }
 
-    paymentMethodButtons.forEach(methodButton => {
-      const isSelected = methodButton === button;
-      methodButton.setAttribute('aria-pressed', String(isSelected));
-    });
+  supportPaymentForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!supportPaymentForm.reportValidity()) return;
 
-    paymentMethodTitle.textContent = details.title;
-    paymentMethodDescription.textContent = details.description;
-    paymentDestinationLabel.textContent = details.label;
-    paymentDestinationValue.textContent = details.value;
-    paymentBankDetails.hidden = !details.bank;
-    paymentInstructions.hidden = false;
+    const submitLabel = supportPaymentSubmit.querySelector('.submit-label');
+    const originalLabel = submitLabel?.textContent || 'Send payment request';
+    supportPaymentSubmit.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Sending…';
+    supportPaymentStatus.hidden = true;
+    checkSupportPaymentStatus.hidden = true;
+
+    try {
+      const formData = new FormData(supportPaymentForm);
+      const response = await fetch(`${paymentApiBase}/api/payments/mobile-money`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          amount: formData.get('amount'),
+          phone: formData.get('phone'),
+          email: formData.get('email')
+        })
+      });
+      const data = await response.json();
+      if (!response.ok && response.status !== 202) throw new Error(data.error || 'Could not start the payment.');
+
+      activePaymentReference = data.referenceId;
+      sessionStorage.setItem('pendingLipilaPayment', activePaymentReference);
+      supportPaymentForm.reset();
+      if (String(data.status).toLowerCase() === 'successful') {
+        showSupportPaymentStatus('Payment received. Thank you for supporting my work.', 'success');
+        supportPaymentSubmit.disabled = false;
+        activePaymentReference = '';
+        sessionStorage.removeItem('pendingLipilaPayment');
+      } else if (String(data.status).toLowerCase() === 'failed') {
+        showSupportPaymentStatus(data.message || 'The payment was not completed. You can try again.', 'error');
+        supportPaymentSubmit.disabled = false;
+        activePaymentReference = '';
+        sessionStorage.removeItem('pendingLipilaPayment');
+      } else {
+        showSupportPaymentStatus(data.message || 'Payment request sent. Check your phone for the approval prompt.', 'info');
+        checkSupportPaymentStatus.hidden = false;
+      }
+    } catch (error) {
+      showSupportPaymentStatus(error.message || 'Payment service is unavailable. Please try again.', 'error');
+      supportPaymentSubmit.disabled = false;
+    } finally {
+      if (submitLabel) submitLabel.textContent = originalLabel;
+    }
   });
-});
+}
+
+checkSupportPaymentStatus?.addEventListener('click', checkCurrentSupportPayment);
 
 if (supportPaymentDialog && openSupportPayments && closeSupportPayments) {
   openSupportPayments.addEventListener(
