@@ -2391,7 +2391,7 @@ body {
 .project-invite { border-top: 3px solid var(--green); }
 .support-invite { background: #fbfcfb; }
 .work-card-icon { width: 46px; height: 46px; display: grid; place-items: center; margin-bottom: 24px; color: var(--green); background: var(--green-soft); border-radius: 50%; font-size: 18px; }
-.support-invite .work-card-icon { background: #f2f3ee; color: #727a69; }
+.support-invite .work-card-icon { background: var(--green-soft); color: var(--orange) }
 .work-card-kicker { margin: 0 0 10px; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; }
 .work-card h3 { margin: 0 0 12px; color: var(--ink); font-size: clamp(23px, 2.6vw, 30px); letter-spacing: -.8px; }
 .work-card > p:not(.work-card-kicker) { max-width: 540px; margin: 0 0 26px; color: #657583; font-size: 14px; line-height: 1.75; }
@@ -2478,4 +2478,80 @@ body {
 }
 @media(prefers-reduced-motion:reduce) {
   .skip-link { transition: none; }
+}
+
+
+/* Payment dialog - mobile money network detection */
+#supportPhone {
+  transition: background-color 0.3s ease,
+              border-color 0.3s ease,
+              color 0.3s ease;
+}
+
+#supportPhone.airtel-network {
+  background-color: #ffe5e5;
+  border: 1px solid #e60000;
+  color: #a80000;
+}
+
+#supportPhone.mtn-network {
+  background-color: #fff5cc;
+  border: 1px solid #e6b800;
+  color: #755600;
+}
+
+#supportPhone.zamtel-network {
+  background-color: #e1f5e4;
+  border: 1px solid #238b35;
+  color: #176b28;
+}
+
+.network-indicator {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: -12px 0 20px;
+  font-size: 11px;
+  font-weight: 650;
+  color: #71808b;
+}
+
+.network-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #b8c0c5;
+  transition: background-color 0.3s ease;
+}
+
+.network-indicator.airtel-network {
+  color: #c00000;
+}
+
+.network-indicator.airtel-network .network-dot {
+  background: #e60000;
+}
+
+.network-indicator.mtn-network {
+  color: #997300;
+}
+
+.network-indicator.mtn-network .network-dot {
+  background: #ffcc00;
+}
+
+.network-indicator.zamtel-network {
+  color: #238b35;
+}
+
+.network-indicator.zamtel-network .network-dot {
+  background: #238b35;
+}
+
+.network-indicator.invalid-network {
+  color: #c00000;
+}
+
+.network-indicator.invalid-network .network-dot {
+  background: #e60000;
 }
