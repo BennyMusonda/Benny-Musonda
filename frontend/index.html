@@ -389,11 +389,11 @@
             </button>
           </article>
 
+          <!--SUPPORT MY WORK-->
           <article class="work-card support-invite reveal">
             <div class="work-card-icon">
               <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
             </div>
-
             <p class="work-card-kicker">OPTIONAL · ALWAYS APPRECIATED</p>
             <h3>Support My Work</h3>
             <p>
@@ -409,34 +409,81 @@
       </div>
     </section>
 
+    <!-- Payment dialog -->
     <dialog class="payment-dialog" id="supportPaymentDialog" aria-labelledby="supportPaymentTitle">
       <div class="payment-dialog-top">
         <h2 id="supportPaymentTitle">Choose how to support</h2>
+
         <button class="dialog-close" id="closeSupportPayments" type="button" aria-label="Close payment options">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </div>
 
-      <p class="payment-intro">Pay securely with Airtel Money, MTN MoMo or Zamtel Kwacha. Enter the mobile number linked to your wallet and approve the prompt on your phone.</p>
+      <p class="payment-intro">
+        Pay securely with Airtel Money, MTN MoMo or Zamtel Kwacha.
+        Enter your mobile number and approve the payment prompt on your phone.
+      </p>
+
       <form class="enquiry-form payment-form" id="supportPaymentForm">
         <label for="supportAmount">Amount (ZMW)</label>
-        <input id="supportAmount" name="amount" type="number" min="0.01" max="1000000" step="0.01" placeholder="10.00" required>
+        <input
+          id="supportAmount"
+          name="amount"
+          type="number"
+          min="0.01"
+          max="1000000"
+          step="0.01"
+          placeholder="10.00"
+          required
+        >
 
         <label for="supportPhone">Mobile money number</label>
-        <input id="supportPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0971234567 or +260971234567" required>
+        <input
+          id="supportPhone"
+          name="phone"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          placeholder="0971234567 or +260971234567"
+          maxlength="13"
+          required
+          aria-describedby="networkIndicator"
+        >
 
-        <label for="supportEmail">Email address <span>(optional)</span></label>
-        <input id="supportEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+        <div id="networkIndicator" class="network-indicator" aria-live="polite">
+          <span class="network-dot"></span>
+          <span class="network-name">Enter your mobile number</span>
+        </div>
+
+        <label for="supportEmail">
+          Email address <span>(optional)</span>
+        </label>
+        <input
+          id="supportEmail"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+        >
 
         <button class="button button-primary" id="supportPaymentSubmit" type="submit">
           <span class="submit-label">Send payment request</span>
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </button>
-        <p class="payment-note">Your wallet provider may take a moment to send the approval prompt. Do not retry while a request is pending.</p>
-        <p class="form-status" id="supportPaymentStatus" role="status" aria-live="polite" hidden>
-          <i class="fa-solid" aria-hidden="true"></i><span></span>
+
+        <p class="payment-note">
+          Your wallet provider may take a moment to send the approval prompt.
+          Do not retry while a request is pending.
         </p>
-        <button class="payment-check-status" id="checkSupportPaymentStatus" type="button" hidden>Check payment status</button>
+
+        <p class="form-status" id="supportPaymentStatus" role="status" aria-live="polite" hidden>
+          <i class="fa-solid" aria-hidden="true"></i>
+          <span></span>
+        </p>
+
+        <button class="payment-check-status" id="checkSupportPaymentStatus" type="button" hidden>
+          Check payment status
+        </button>
       </form>
     </dialog>
 
