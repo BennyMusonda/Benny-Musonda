@@ -200,6 +200,78 @@ const supportPaymentDialog = document.getElementById('supportPaymentDialog');
 const openSupportPayments = document.getElementById('openSupportPayments');
 const closeSupportPayments = document.getElementById('closeSupportPayments');
 const supportPaymentForm = document.getElementById('supportPaymentForm');
+
+// Automatic Zambian mobile money network detection.
+
+const supportPhone = document.getElementById('supportPhone');
+const networkIndicator = document.getElementById('networkIndicator');
+
+if (supportPhone && networkIndicator) {
+
+  supportPhone.addEventListener('input', () => {
+
+    const phone = supportPhone.value.replace(/\D/g, '');
+
+    // Clear previous network colours.
+    supportPhone.classList.remove(
+      'airtel-network',
+      'mtn-network',
+      'zamtel-network'
+    );
+
+    networkIndicator.className = 'network-indicator';
+
+    const networkName = networkIndicator.querySelector('.network-name');
+
+    // Support both local numbers and +260 international format.
+    let localNumber = phone;
+
+    if (localNumber.startsWith('260')) {
+      localNumber = localNumber.slice(3);
+    }
+
+    const prefix = localNumber.substring(0, 3);
+
+    const airtelPrefixes = ['097', '077', '057'];
+    const mtnPrefixes = ['096', '076', '056'];
+    const zamtelPrefixes = ['095', '075', '055'];
+
+    if (airtelPrefixes.includes(prefix)) {
+
+      supportPhone.classList.add('airtel-network');
+      networkIndicator.classList.add('airtel-network');
+
+      networkName.textContent = 'Airtel Money detected';
+
+    } else if (mtnPrefixes.includes(prefix)) {
+
+      supportPhone.classList.add('mtn-network');
+      networkIndicator.classList.add('mtn-network');
+
+      networkName.textContent = 'MTN MoMo detected';
+
+    } else if (zamtelPrefixes.includes(prefix)) {
+
+      supportPhone.classList.add('zamtel-network');
+      networkIndicator.classList.add('zamtel-network');
+
+      networkName.textContent = 'Zamtel Kwacha detected';
+
+    } else if (phone.length >= 3) {
+
+      networkIndicator.classList.add('invalid-network');
+
+      networkName.textContent = 'Unrecognised network prefix';
+
+    } else {
+
+      networkName.textContent = 'Enter your mobile number';
+
+    }
+
+  });
+
+}
 const supportPaymentStatus = document.getElementById('supportPaymentStatus');
 const supportPaymentSubmit = document.getElementById('supportPaymentSubmit');
 const checkSupportPaymentStatus = document.getElementById('checkSupportPaymentStatus');
