@@ -425,19 +425,7 @@
       </p>
 
       <form class="enquiry-form payment-form" id="supportPaymentForm">
-        <label for="supportAmount">Amount (ZMW)</label>
-        <input
-          id="supportAmount"
-          name="amount"
-          type="number"
-          min="0.01"
-          max="1000000"
-          step="0.01"
-          placeholder="10.00"
-          required
-        >
-
-        <label for="supportPhone">Mobile money number</label>
+        <label for="supportPhone">Phone number</label>
         <input
           id="supportPhone"
           name="phone"
@@ -454,6 +442,28 @@
           <span class="network-dot"></span>
           <span class="network-name">Enter your mobile number</span>
         </div>
+
+        <label for="supportAmount">Amount (ZMW)</label>
+        <input
+          id="supportAmount"
+          name="amount"
+          type="number"
+          min="0.01"
+          max="1000000"
+          step="0.01"
+          placeholder="10.00"
+          required
+        >
+
+        <label for="supportNarration">Narration</label>
+        <textarea
+          id="supportNarration"
+          name="narration"
+          rows="3"
+          maxlength="255"
+          placeholder="What is this payment for?"
+          required
+        ></textarea>
 
         <label for="supportEmail">
           Email address <span>(optional)</span>
