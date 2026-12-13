@@ -348,9 +348,10 @@ if (supportPaymentForm && supportPaymentStatus && supportPaymentSubmit) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          amount: formData.get('amount'),
           phone: formData.get('phone'),
-          email: formData.get('email')
+          amount: formData.get('amount'),
+          narration: formData.get('narration'),
+          email: formData.get('email') || undefined
         })
       });
       const data = await response.json();
