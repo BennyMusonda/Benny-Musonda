@@ -354,6 +354,360 @@
       </div>
     </section>
 
+
+
+    <!-- ================= CHRISTMAS COUNTDOWN START ================= -->
+
+<section class="christmas-section" id="christmas-countdown">
+
+    <div class="christmas-card">
+
+        <!-- Decorative snowflakes -->
+        <span class="snowflake snowflake-one">❄</span>
+        <span class="snowflake snowflake-two">❅</span>
+        <span class="snowflake snowflake-three">❄</span>
+
+        <div class="christmas-content">
+
+            <span class="christmas-eyebrow">
+                ✨ THE SEASON OF JOY
+            </span>
+
+            <div class="christmas-tree">🎄</div>
+
+            <h2>Christmas is Coming!</h2>
+
+            <p class="christmas-description">
+                A little countdown to the most wonderful time of the year.
+                Wishing you joy, peace and beautiful moments.
+            </p>
+
+            <!-- Countdown timer -->
+            <div class="christmas-countdown" id="christmasCountdown">
+
+                <div class="countdown-box">
+                    <span id="xmas-days">00</span>
+                    <small>Days</small>
+                </div>
+
+                <div class="countdown-box">
+                    <span id="xmas-hours">00</span>
+                    <small>Hours</small>
+                </div>
+
+                <div class="countdown-box">
+                    <span id="xmas-mins">00</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div class="countdown-box">
+                    <span id="xmas-secs">00</span>
+                    <small>Seconds</small>
+                </div>
+
+            </div>
+
+            <p class="christmas-message" id="christmasMessage">
+                Let the Christmas magic begin! 🎁
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+
+/* ================= CHRISTMAS SECTION ================= */
+
+.christmas-section {
+    width: 100%;
+    padding: 70px 20px;
+    box-sizing: border-box;
+}
+
+.christmas-card {
+    position: relative;
+    overflow: hidden;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 65px 25px;
+    border-radius: 28px;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at top right,
+        rgba(216, 184, 106, 0.15),
+        transparent 35%),
+        linear-gradient(135deg, #123c2b, #071f18);
+
+    color: #ffffff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+.christmas-content {
+    position: relative;
+    z-index: 2;
+}
+
+.christmas-eyebrow {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #e5c77c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.christmas-tree {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: christmasFloat 3s ease-in-out infinite;
+}
+
+.christmas-card h2 {
+    margin: 0 0 15px;
+    color: #ffffff;
+    font-size: clamp(28px, 5vw, 45px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.christmas-description {
+    max-width: 520px;
+    margin: 0 auto 35px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Countdown layout */
+
+.christmas-countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 570px;
+    margin: 0 auto;
+}
+
+.countdown-box {
+    padding: 22px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.countdown-box span {
+    display: block;
+    color: #e5c77c;
+    font-size: clamp(25px, 5vw, 38px);
+    font-weight: 800;
+}
+
+.countdown-box small {
+    display: block;
+    margin-top: 7px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.christmas-message {
+    margin: 30px 0 0;
+    color: #e5c77c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Snowflakes */
+
+.snowflake {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.15);
+    pointer-events: none;
+}
+
+.snowflake-one {
+    top: 15%;
+    left: 10%;
+    font-size: 35px;
+}
+
+.snowflake-two {
+    top: 25%;
+    right: 12%;
+    font-size: 25px;
+}
+
+.snowflake-three {
+    bottom: 12%;
+    left: 18%;
+    font-size: 20px;
+}
+
+/* Tree animation */
+
+@keyframes christmasFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .christmas-section {
+        padding: 45px 15px;
+    }
+
+    .christmas-card {
+        padding: 50px 18px;
+        border-radius: 20px;
+    }
+
+    .christmas-countdown {
+        gap: 8px;
+    }
+
+    .countdown-box {
+        padding: 17px 5px;
+        border-radius: 12px;
+    }
+
+    .countdown-box small {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .christmas-description {
+        font-size: 13px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-tree {
+        animation: none;
+    }
+}
+
+</style>
+
+
+<script>
+
+/* ================= CHRISTMAS COUNTDOWN ================= */
+
+(function () {
+
+    const daysElement = document.getElementById("xmas-days");
+    const hoursElement = document.getElementById("xmas-hours");
+    const minutesElement = document.getElementById("xmas-mins");
+    const secondsElement = document.getElementById("xmas-secs");
+    const messageElement = document.getElementById("christmasMessage");
+
+    // Stop if the countdown section is not on the page
+    if (!daysElement || !hoursElement ||
+        !minutesElement || !secondsElement) {
+        return;
+    }
+
+    function updateChristmasCountdown() {
+
+        const now = new Date();
+
+        // Christmas Day: December 25
+        const isChristmas =
+            now.getMonth() === 11 && now.getDate() === 25;
+
+        if (isChristmas) {
+
+            daysElement.textContent = "00";
+            hoursElement.textContent = "00";
+            minutesElement.textContent = "00";
+            secondsElement.textContent = "00";
+
+            messageElement.textContent =
+                "Merry Christmas! Wishing you love, peace and happiness! 🎄";
+
+            return;
+        }
+
+        // Find the next Christmas
+        let christmasYear = now.getFullYear();
+
+        let christmasDate = new Date(
+            christmasYear,
+            11,
+            25,
+            0,
+            0,
+            0
+        );
+
+        // If Christmas has passed, count towards next year
+        if (now > christmasDate) {
+            christmasDate = new Date(
+                christmasYear + 1,
+                11,
+                25,
+                0,
+                0,
+                0
+            );
+        }
+
+        const difference = christmasDate - now;
+
+        const days = Math.floor(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+        const hours = Math.floor(
+            (difference / (1000 * 60 * 60)) % 24
+        );
+
+        const minutes = Math.floor(
+            (difference / (1000 * 60)) % 60
+        );
+
+        const seconds = Math.floor(
+            (difference / 1000) % 60
+        );
+
+        daysElement.textContent = String(days).padStart(2, "0");
+        hoursElement.textContent = String(hours).padStart(2, "0");
+        minutesElement.textContent = String(minutes).padStart(2, "0");
+        secondsElement.textContent = String(seconds).padStart(2, "0");
+
+    }
+
+    updateChristmasCountdown();
+
+    setInterval(updateChristmasCountdown, 1000);
+
+})();
+
+</script>
+
+<!-- ================= CHRISTMAS COUNTDOWN END ================= -->
+
+    
+
+    
+
     <!-- Project inquiry and contact flows. -->
     <section class="work-together section-pad" id="work-together">
       <div class="section-wrap">
