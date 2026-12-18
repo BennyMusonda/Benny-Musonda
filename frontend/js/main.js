@@ -8,7 +8,7 @@ const preloaderPercent = document.getElementById('preloaderPercent');
 if (preloader) {
   document.body.classList.add('is-loading');
   const startTime = performance.now();
-  const minimumDisplayTime = 240;
+  const minimumDisplayTime = 3000;
   let progress = 0;
 
   const progressTimer = window.setInterval(() => {
